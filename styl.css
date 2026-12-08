@@ -1,0 +1,154 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; background-color:bisque;}
+
+body {
+    padding: 24px 20px;
+    border-color: #000;
+    font-family: Archivo, Arial, sans-serif;
+}
+
+/* kolory */
+.czer { background: #ec4e2c; }
+.zol { background: #ffd91a; }
+.bia { background: #fff; }
+
+/* cała strona na środku z twardym czarnym cieniem */
+.strona { max-width: 880px; margin: 0 auto; box-shadow: 10px 10px 0 #000; }
+
+/* menu: 6 równych kolumn, sticky = menu zostaje u góry */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border: 3px solid #000;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+}
+
+/* pojedynczy kafelek w menu */
+.el {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 6px;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+    font: 16px Anton, Impact, sans-serif;
+    letter-spacing: .06em;
+    border: solid #000;
+    border-width: 0 3px 3px 0;
+}
+
+/* po najechaniu myszką kafelek robi się czarny */
+a.el:hover { background: #000; color: #ffd91a; }
+.logo { background: #000; color: #fff; font-size: 26px; }
+
+/* wszystkie bloki pod menu */
+.duzy, .pasek, .sek { border: 3px solid #000; border-top: 0; }
+
+/* hero: dwie kolumny: tekst i zdjęcie */
+.duzy {
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 38%);
+    grid-template-rows: auto auto 1fr;
+    background: #ffd91a;
+}
+
+.tytul { padding: 28px 24px 18px; }
+
+/* clamp = napis rośnie z ekranem, ale ma min i max */
+.t1 {
+    font: clamp(38px, 8vw, 80px) / .92 Anton, Impact, sans-serif;
+    text-transform: uppercase;
+}
+
+/* białe pudełko z tekstem */
+.kwadrat {
+    margin: 0 24px;
+    max-width: 340px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 700;
+}
+
+.t2 {
+    align-self: end;
+    max-width: 340px;
+    padding: 28px 24px 22px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* zdjęcie zajmuje całą prawą kolumnę */
+.foto {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    padding: 14px;
+    background: #ec4e2c;
+    border-left: 3px solid #000;
+}
+
+/* cover przycina zdjęcie zamiast je rozciągać */
+.foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 3px solid #000;
+}
+
+/* pasek */
+.pasek {
+    padding: 14px 24px;
+    background: #000;
+    color: #fff;
+    font: clamp(16px, 3.2vw, 22px) Anton, Impact, sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+/* sekcje: wspólny wygląd wszystkich sekcji */
+.sek { padding: 32px 28px; }
+
+.sek h2 {
+    margin-bottom: 16px;
+    font: clamp(34px, 6vw, 52px) / .95 Anton, Impact, sans-serif;
+    text-transform: uppercase;
+}
+
+.sek p { max-width: 62ch; font-size: 16px; line-height: 1.6; }
+.sek a { color: #000; font-weight: 700; }
+.ost { border-radius: 0 0 8px 8px; }
+
+/* jak pracuję */
+.sek2 { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; }
+.prawa { display: grid; gap: 22px; }
+
+/* białe karty z cieniem */
+.blok { padding: 20px; background: #fff; border: 3px solid #000; box-shadow: 6px 6px 0 #000; }
+.blok h3 { margin-bottom: 10px; font: 24px Anton, Impact, sans-serif; letter-spacing: .04em; }
+
+/* prace: siatka na zdjęcia, 2 w rzędzie */
+.projekty { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.projekty img { display: block; width: 100%; height: auto; margin-bottom: 14px; border: 3px solid #000; }
+
+/* telefon: poniżej 768px wszystko układa się pod telefon */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    .menu { grid-template-columns: repeat(3, 1fr); }
+    .el { padding: 10px 2px; font-size: 13px; letter-spacing: .03em; }
+    .logo { font-size: 20px; }
+    .duzy, .sek2, .projekty { grid-template-columns: 1fr; }
+    .foto { grid-column: auto; grid-row: auto; border-left: 0; border-top: 3px solid #000; }
+}
